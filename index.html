@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Event page for the one-day workshop Environmental Radiation and Public Health, 18 January 2027, Aristotle University of Thessaloniki, with Harvard T.H. Chan School of Public Health. Indico-style conference layout with a side menu for overview, programme, timetable, venue, organisers and contact, in English and Greek.">
 
 <meta name="description" content="Workshop 'Environmental Radiation and Public Health', 18 January 2027, Aristotle University of Thessaloniki – in collaboration with Harvard T.H. Chan School of Public Health.">
+<meta name="theme-color" content="#0f5b78">
 <style>
   :root{--ink:#222;--muted:#666;--line:#d9d9d9;--accent:#0f5b78;--menu-bg:#f4f6f8;--menu-sel:#dfe7ec}
   *{box-sizing:border-box}
@@ -94,6 +95,60 @@
     nav.menu a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent}
     nav.menu a[aria-current="page"]{border-bottom-color:var(--accent)}
   }
+  /* polish */
+  html{-webkit-text-size-adjust:100%}
+  a,button{-webkit-tap-highlight-color:transparent}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .content section,.speaker{scroll-margin-top:24px}
+  .content h2{padding-bottom:8px;border-bottom:2px solid var(--menu-sel)}
+  .content{overflow-wrap:break-word}
+  nav.menu{position:sticky;top:16px;border-radius:6px;overflow:hidden}
+  .menu-btn{display:none}
+  dl.facts,.orgs div{border-radius:6px}
+  .talk{border-radius:0 6px 6px 0}
+  ol.talks{list-style:none;padding:0;counter-reset:t}
+  ol.talks li{counter-increment:t;position:relative;margin:0 0 10px;padding:12px 16px 12px 52px;border:1px solid var(--line);border-radius:6px}
+  ol.talks li::before{content:counter(t);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--menu-sel);color:var(--accent);font-size:.85rem;font-weight:600;line-height:26px;text-align:center}
+  ol.talks a{text-decoration:none}
+  ol.talks a:hover{text-decoration:underline}
+  ol.talks em{font-style:normal;font-weight:600}
+
+  @media (max-width:760px){
+    body{font-size:16px}
+    .logobar .in{padding:10px 16px;gap:10px}
+    .logos{gap:12px}
+    .logos img{height:38px}
+    .logos>img{height:30px}
+    .logo-sep{display:none}
+    .logo-text{font-size:.72rem}
+    .lang button{padding:8px 14px}
+    .titleband .in{padding:18px 16px}
+    .infobar .in{padding:12px 16px}
+    .infobar .ics{padding:9px 14px}
+    footer .in{padding:16px}
+    .layout{display:block;padding:0 16px 24px}
+    .content section,.speaker{scroll-margin-top:68px}
+    nav.menu{top:0;z-index:5;margin:0 -16px 20px;border-width:0 0 1px;border-radius:0;overflow:visible;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+    .menu-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:0 16px;border:0;background:var(--menu-bg);color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+    .menu-btn .ico{color:var(--accent);font-weight:400;white-space:nowrap}
+    nav.menu ul{display:none;position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 50px);overflow-y:auto;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 8px 16px rgba(0,0,0,.15)}
+    nav.menu.open ul{display:block}
+    nav.menu a{padding:12px 16px;font-size:1rem;border-bottom:0;border-left:4px solid transparent}
+    nav.menu li+li a{border-left:4px solid transparent;border-top:1px solid #e6e9ec}
+    nav.menu li a[aria-current="page"]{border-left-color:var(--accent)}
+    dl.facts{grid-template-columns:1fr;gap:0}
+    dl.facts dt{font-size:.85rem}
+    dl.facts dd{margin-bottom:10px}
+    dl.facts dd:last-child{margin-bottom:0}
+    .orgs{grid-template-columns:1fr}
+    .orgs a{display:inline-block;padding:6px 0}
+    .speaker{display:block}
+    .speaker img{float:left;width:88px;height:88px;margin:0 14px 10px 0}
+    .speaker .aff{line-height:1.4}
+    .speaker .bio{clear:both;padding-top:4px}
+    .speaker .prof a{display:inline-block;padding:8px 0}
+    table.tt td.time{width:70px}
+  }
   @media print{.lang,nav.menu,.ics{display:none}.layout{display:block}.content section{display:block}}
 </style>
 </head>
@@ -129,7 +184,8 @@
 
 <div class="layout">
   <nav class="menu" aria-label="Event menu">
-    <ul>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-list"><span class="cur"></span><span class="ico"><span data-lang-show="en">Menu</span><span data-lang-show="el">Μενού</span> ☰</span></button>
+    <ul id="menu-list">
       <li><a href="#overview"><span data-lang-show="en">Overview</span><span data-lang-show="el">Επισκόπηση</span></a></li>
       <li><a href="#programme"><span data-lang-show="en">Scientific Programme</span><span data-lang-show="el">Επιστημονικό Πρόγραμμα</span></a></li>
       <li><a href="#speakers"><span data-lang-show="en">Invited Speakers</span><span data-lang-show="el">Προσκεκλημένοι Ομιλητές</span></a></li>
@@ -174,11 +230,11 @@
       <h2><span data-lang-show="en">Scientific Programme</span><span data-lang-show="el">Επιστημονικό Πρόγραμμα</span></h2>
       <p><span data-lang-show="en">Invited talks by faculty of the Harvard T.H. Chan School of Public Health and Harvard Medical School, and talks by researchers of the Aristotle University of Thessaloniki:</span><span data-lang-show="el">Προσκεκλημένες ομιλίες μελών του Harvard T.H. Chan School of Public Health και του Harvard Medical School, και ομιλίες ερευνητών του Αριστοτελείου Πανεπιστημίου Θεσσαλονίκης:</span></p>
       <ol class="talks">
-        <li><a href="#speakers"><em><span data-lang-show="en">Environmental Radiation, Nuclear Power and Human Health</span><span data-lang-show="el">Περιβαλλοντική ακτινοβολία, πυρηνική ενέργεια και ανθρώπινη υγεία <span class="orig">(“Environmental Radiation, Nuclear Power and Human Health”)</span></span></em></a><br><span class="who">Petros Koutrakis · <span data-lang-show="en">Keynote Lecture · 60 min</span><span data-lang-show="el">Κεντρική ομιλία · 60 λεπτά</span></span></li>
-        <li><a href="#speakers"><em><span data-lang-show="en">Particle Radioactivity: From Exposure Assessment to Population Health</span><span data-lang-show="el">Ραδιενέργεια σωματιδίων: από την εκτίμηση της έκθεσης στην υγεία του πληθυσμού <span class="orig">(“Particle Radioactivity: From Exposure Assessment to Population Health”)</span></span></em></a><br><span class="who">Ernani F. Choma · <span data-lang-show="en">Invited talk · 25 min</span><span data-lang-show="el">Ομιλία · 25 λεπτά</span></span></li>
-        <li><a href="#speakers"><em><span data-lang-show="en">Solar Activity, Geomagnetic Disturbances and Human Health</span><span data-lang-show="el">Ηλιακή δραστηριότητα, γεωμαγνητικές διαταραχές και ανθρώπινη υγεία <span class="orig">(“Solar Activity, Geomagnetic Disturbances and Human Health”)</span></span></em></a><br><span class="who">Carolina L. Zilli Vieira · <span data-lang-show="en">Invited talk · 25 min</span><span data-lang-show="el">Ομιλία · 25 λεπτά</span></span></li>
-        <li><a href="#speakers"><em><span data-lang-show="en">Indoor Radon Decay Products and Respiratory Health: Evidence from a COPD Cohort</span><span data-lang-show="el">Θυγατρικά του ραδονίου σε εσωτερικούς χώρους και υγεία του αναπνευστικού: δεδομένα από κοόρτη ασθενών με ΧΑΠ <span class="orig">(“Indoor Radon Decay Products and Respiratory Health: Evidence from a COPD Cohort”)</span></span></em></a><br><span class="who">Eric Garshick · <span data-lang-show="en">Invited talk · 25 min</span><span data-lang-show="el">Ομιλία · 25 λεπτά</span></span></li>
-        <li><a href="#speakers"><em><span data-lang-show="en">Climate Change and Human Health: Extreme Heat, Mortality and the Future of Outdoor Work</span><span data-lang-show="el">Κλιματική αλλαγή και ανθρώπινη υγεία: ακραία ζέστη, θνησιμότητα και το μέλλον της εργασίας σε εξωτερικούς χώρους <span class="orig">(“Climate Change and Human Health: Extreme Heat, Mortality and the Future of Outdoor Work”)</span></span></em></a><br><span class="who">Barrak Alahmad · <span data-lang-show="en">Invited talk · 25 min</span><span data-lang-show="el">Ομιλία · 25 λεπτά</span></span></li>
+        <li><a href="#sp-koutrakis"><em><span data-lang-show="en">Environmental Radiation, Nuclear Power and Human Health</span><span data-lang-show="el">Περιβαλλοντική ακτινοβολία, πυρηνική ενέργεια και ανθρώπινη υγεία <span class="orig">(“Environmental Radiation, Nuclear Power and Human Health”)</span></span></em></a><br><span class="who">Petros Koutrakis · <span data-lang-show="en">Keynote Lecture · 60 min</span><span data-lang-show="el">Κεντρική ομιλία · 60 λεπτά</span></span></li>
+        <li><a href="#sp-choma"><em><span data-lang-show="en">Particle Radioactivity: From Exposure Assessment to Population Health</span><span data-lang-show="el">Ραδιενέργεια σωματιδίων: από την εκτίμηση της έκθεσης στην υγεία του πληθυσμού <span class="orig">(“Particle Radioactivity: From Exposure Assessment to Population Health”)</span></span></em></a><br><span class="who">Ernani F. Choma · <span data-lang-show="en">Invited talk · 25 min</span><span data-lang-show="el">Ομιλία · 25 λεπτά</span></span></li>
+        <li><a href="#sp-zilli-vieira"><em><span data-lang-show="en">Solar Activity, Geomagnetic Disturbances and Human Health</span><span data-lang-show="el">Ηλιακή δραστηριότητα, γεωμαγνητικές διαταραχές και ανθρώπινη υγεία <span class="orig">(“Solar Activity, Geomagnetic Disturbances and Human Health”)</span></span></em></a><br><span class="who">Carolina L. Zilli Vieira · <span data-lang-show="en">Invited talk · 25 min</span><span data-lang-show="el">Ομιλία · 25 λεπτά</span></span></li>
+        <li><a href="#sp-garshick"><em><span data-lang-show="en">Indoor Radon Decay Products and Respiratory Health: Evidence from a COPD Cohort</span><span data-lang-show="el">Θυγατρικά του ραδονίου σε εσωτερικούς χώρους και υγεία του αναπνευστικού: δεδομένα από κοόρτη ασθενών με ΧΑΠ <span class="orig">(“Indoor Radon Decay Products and Respiratory Health: Evidence from a COPD Cohort”)</span></span></em></a><br><span class="who">Eric Garshick · <span data-lang-show="en">Invited talk · 25 min</span><span data-lang-show="el">Ομιλία · 25 λεπτά</span></span></li>
+        <li><a href="#sp-alahmad"><em><span data-lang-show="en">Climate Change and Human Health: Extreme Heat, Mortality and the Future of Outdoor Work</span><span data-lang-show="el">Κλιματική αλλαγή και ανθρώπινη υγεία: ακραία ζέστη, θνησιμότητα και το μέλλον της εργασίας σε εξωτερικούς χώρους <span class="orig">(“Climate Change and Human Health: Extreme Heat, Mortality and the Future of Outdoor Work”)</span></span></em></a><br><span class="who">Barrak Alahmad · <span data-lang-show="en">Invited talk · 25 min</span><span data-lang-show="el">Ομιλία · 25 λεπτά</span></span></li>
         <li><em><span data-lang-show="en">The Health Burden of Transboundary Air Pollution and the Associated Inequalities in Exposure</span><span data-lang-show="el">Η επιβάρυνση της υγείας από τη διασυνοριακή ατμοσφαιρική ρύπανση και οι συναφείς ανισότητες στην έκθεση <span class="orig">(“The Health Burden of Transboundary Air Pollution and the Associated Inequalities in Exposure”)</span></span></em><br><span class="who">Dr. Dimitris Akritidis · <span data-lang-show="en">Department of Meteorology and Climatology, School of Geology, Aristotle University of Thessaloniki</span><span data-lang-show="el">Τομέας Μετεωρολογίας και Κλιματολογίας, Τμήμα Γεωλογίας, Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης</span></span></li>
         <li><em><span data-lang-show="en">The changing drivers of PM<sub>2.5</sub>-attributable mortality: From global to national perspectives</span><span data-lang-show="el">Οι μεταβαλλόμενοι παράγοντες της θνησιμότητας που αποδίδεται στα PM<sub>2.5</sub>: από την παγκόσμια στην εθνική κλίμακα <span class="orig">(“The changing drivers of PM<sub>2.5</sub>-attributable mortality: From global to national perspectives”)</span></span></em><br><span class="who">Dr. Aristeidis K. Georgoulias · <span data-lang-show="en">Department of Meteorology and Climatology, School of Geology, Aristotle University of Thessaloniki; Climate and Atmosphere Research Center, The Cyprus Institute, Nicosia, Cyprus</span><span data-lang-show="el">Τομέας Μετεωρολογίας και Κλιματολογίας, Τμήμα Γεωλογίας, Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης · Climate and Atmosphere Research Center, The Cyprus Institute, Λευκωσία, Κύπρος</span></span></li>
       </ol>
@@ -332,16 +388,29 @@
 
     var sections = Array.prototype.slice.call(document.querySelectorAll('.content section'));
     var links = document.querySelectorAll('nav.menu a');
+    var nav = document.querySelector('nav.menu'), btn = nav.querySelector('.menu-btn');
+    function openMenu(o){ nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+    btn.addEventListener('click', function(){ openMenu(!nav.classList.contains('open')); });
+    document.addEventListener('click', function(e){ if (!nav.contains(e.target) || e.target.closest('nav.menu a')) openMenu(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') openMenu(false); });
+    // Returns the element to scroll to when the address names something inside a section (e.g. a speaker)
     function show(){
-      var id = (location.hash || '#overview').slice(1);
-      if (!document.getElementById(id)) id = 'overview';
+      var el = document.getElementById(location.hash.slice(1));
+      var sec = el && el.closest('.content section');
+      var id = sec ? sec.id : 'overview';
       sections.forEach(function(s){ s.classList.toggle('active', s.id === id); });
       links.forEach(function(a){
-        if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+        if (a.getAttribute('href') === '#' + id){ a.setAttribute('aria-current','page'); btn.querySelector('.cur').innerHTML = a.innerHTML; }
+        else a.removeAttribute('aria-current');
       });
+      return sec && el !== sec ? el : null;
     }
-    window.addEventListener('hashchange', function(){ show(); window.scrollTo(0,0); });
-    show();
+    window.addEventListener('hashchange', function(){
+      var el = show();
+      if (el) el.scrollIntoView();
+      else window.scrollTo(0, matchMedia('(max-width:760px)').matches ? document.querySelector('.layout').offsetTop : 0);
+    });
+    var first = show(); if (first) first.scrollIntoView();
 
     var ics = [
       'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ERPH Workshop//EN','BEGIN:VEVENT',
